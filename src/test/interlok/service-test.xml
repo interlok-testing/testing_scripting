@@ -1,0 +1,124 @@
+<service-test>
+  <unique-id>testing-jruby-processing</unique-id>
+  <test-client class="embedded-jmx-test-client"/>
+  <helpers/>
+  <test-list>
+    <unique-id>scripting-processing</unique-id>
+    <test>
+      <unique-id>testing-scripting-processing</unique-id>
+      <test-case>
+        <unique-id>test-embedded-scripting-service</unique-id>
+        <input-message-provider>
+          <metadata-provider class="inline-metadata-provider"/>
+          <payload-provider class="empty-payload-provider"/>
+        </input-message-provider>
+          <assertions>
+              <assert-payload-equals>
+                <payload>eulaVatadateMyM</payload>
+              </assert-payload-equals>
+          </assertions>
+      </test-case>
+      <service-to-test>
+        <source class="file-source">
+          <file>file:///${service.tester.working.directory}/src/main/interlok/config/adapter.xml</file>
+        </source>
+        <preprocessors>
+          <service-unique-id-preprocessor>
+            <channel>scripting-processing</channel>
+            <workflow>embedded-scripting-service</workflow>
+            <service>service-list</service>
+          </service-unique-id-preprocessor>
+            <variable-substitution-preprocessor>
+                <property-file>file:///${service.tester.working.directory}/src/main/interlok/config/variables.properties</property-file>
+            </variable-substitution-preprocessor>
+        </preprocessors>
+      </service-to-test>
+    </test>
+      <test>
+          <unique-id>testing-scripting-processing</unique-id>
+          <test-case>
+              <unique-id>test-embedded-scripting-service</unique-id>
+              <input-message-provider>
+                  <metadata-provider class="inline-metadata-provider"/>
+                  <payload-provider class="empty-payload-provider"/>
+              </input-message-provider>
+              <assertions>
+                  <assert-payload-equals>
+                      <payload>eulaVatadateMyM</payload>
+                  </assert-payload-equals>
+              </assertions>
+          </test-case>
+          <service-to-test>
+              <source class="file-source">
+                  <file>file:///${service.tester.working.directory}/src/main/interlok/config/adapter.xml</file>
+              </source>
+              <preprocessors>
+                  <service-unique-id-preprocessor>
+                      <channel>scripting-processing</channel>
+                      <workflow>filesystem-scripting-service</workflow>
+                      <service>service-list</service>
+                  </service-unique-id-preprocessor>
+                  <variable-substitution-preprocessor>
+                      <property-file>file:///${service.tester.working.directory}/src/main/interlok/config/variables.properties</property-file>
+                  </variable-substitution-preprocessor>
+              </preprocessors>
+          </service-to-test>
+      </test>
+      <test>
+          <unique-id>testing-scripting-processing</unique-id>
+          <test-case>
+              <unique-id>test-conditional-function-service1</unique-id>
+              <input-message-provider>
+                  <metadata-provider class="inline-metadata-provider">
+                      <metadata>
+                          <key-value-pair>
+                              <key>color</key>
+                              <value>red</value>
+                          </key-value-pair>
+                      </metadata>
+                  </metadata-provider>
+                  <payload-provider class="empty-payload-provider"/>
+              </input-message-provider>
+              <assertions>
+                  <assert-payload-equals>
+                      <payload>crash</payload>
+                  </assert-payload-equals>
+              </assertions>
+          </test-case>
+          <test-case>
+              <unique-id>test-conditional-function-service2</unique-id>
+              <input-message-provider>
+                  <metadata-provider class="inline-metadata-provider">
+                      <metadata>
+                          <key-value-pair>
+                              <key>color</key>
+                              <value>green</value>
+                          </key-value-pair>
+                      </metadata>
+                  </metadata-provider>
+                  <payload-provider class="empty-payload-provider"/>
+              </input-message-provider>
+              <assertions>
+                  <assert-payload-equals>
+                      <payload>smooth-sailing</payload>
+                  </assert-payload-equals>
+              </assertions>
+          </test-case>
+          <service-to-test>
+              <source class="file-source">
+                  <file>file:///${service.tester.working.directory}/src/main/interlok/config/adapter.xml</file>
+              </source>
+              <preprocessors>
+                  <service-unique-id-preprocessor>
+                      <channel>scripting-processing</channel>
+                      <workflow>conditional-function-service</workflow>
+                      <service>service-list</service>
+                  </service-unique-id-preprocessor>
+                  <variable-substitution-preprocessor>
+                      <property-file>file:///${service.tester.working.directory}/src/main/interlok/config/variables.properties</property-file>
+                  </variable-substitution-preprocessor>
+              </preprocessors>
+          </service-to-test>
+      </test>
+  </test-list>
+</service-test>
